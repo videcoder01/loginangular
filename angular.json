@@ -23,11 +23,15 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "loginangular:build"
+            "browserTarget": "loginangular:build",
+            "proxyConfig": "proxy.conf.json"
           }
         }
       }
     }
   },
-  "defaultProject": "loginangular"
+  "defaultProject": "loginangular",
+  "cli": {
+    "analytics": false
+  }
 }

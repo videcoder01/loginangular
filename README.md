@@ -16,6 +16,10 @@ Proyecto Angular de ejemplo que implementa un formulario de login con Angular Ma
 ## Instalación
 1. npm install
 2. npx ng serve
+3. npx ng serve --proxy-config proxy.conf.json
+4. npm install -g @angular/cli
+
+
 
 Accede a http://localhost:4200
 
