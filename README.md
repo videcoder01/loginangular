@@ -28,4 +28,29 @@ Accede a http://localhost:4200
 - Responsividad y accesibilidad básica (labels, aria)
 - Separación de responsabilidades: `AuthService`, `AuthGuard`, componentes
 
-> Nota: Este repositorio tiene únicamente el front-end; el `AuthService` es simulado para facilitar testing y desarrollo local.
+>Nota: Este repositorio tiene únicamente el front-end; el `AuthService` es simulado para facilitar testing y desarrollo local.
+
+
+
+project-root/
+├── docker-compose.yml
+├── frontend/
+│   └── Dockerfile
+├── backend/
+│   └── Dockerfile
+
+
+
+# Etapa de build
+FROM node:18 AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build --prod
+
+# Etapa de servidor Nginx
+FROM nginx:alpine
+COPY --from=build /app/dist/<nombre-app-angular> /usr/share/nginx/html
+
+
